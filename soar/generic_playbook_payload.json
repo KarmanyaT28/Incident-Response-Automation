@@ -1,0 +1,29 @@
+{
+  "schema": "soar-handoff/v1",
+  "steps": [
+    {
+      "name": "Create incident",
+      "action": "ticket.create",
+      "fields": {
+        "priority": "P2"
+      }
+    },
+    {
+      "name": "Add IOCs",
+      "action": "ioc.add"
+    },
+    {
+      "name": "Enrich IOCs",
+      "action": "ioc.enrich"
+    },
+    {
+      "name": "Package evidence",
+      "action": "evidence.bundle"
+    },
+    {
+      "name": "Escalate if malicious",
+      "action": "incident.escalate",
+      "condition": "score>=75"
+    }
+  ]
+}
